@@ -1,0 +1,2 @@
+This command works only with ports configured as INPUT, it will pullUp the input. It uses just a parameter, a 16bit data where each bit is a single gpio pin, 1:pullup, 0:nothing.
+`gpioPortPullup(uint16_t data);`
