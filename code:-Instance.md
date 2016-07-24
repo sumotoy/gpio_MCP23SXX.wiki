@@ -14,5 +14,5 @@ gpio_MCP23SXX mcp2(MCP23S17,10,0x21);
 gpio_MCP23SXX mcp3(MCP23S08,10,0x22);
 ```
 As you notice, the CS pin is common so all 3 gpio sharing the same 3/4 SPI pin!<br>
-The library has an internal instance counter so in setup it will initialize SPI just once the first time only.<br>
+Of course you still need  begin for each chip but the library has an internal instance counter so in setup it will initialize SPI just once the first time only.<br>
 DO NOT mix chip with HAEN and chip with not and use the same CS! It will not work, both chip will react weird.
