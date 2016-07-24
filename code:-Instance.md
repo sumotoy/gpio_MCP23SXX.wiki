@@ -7,6 +7,8 @@ where:<br>
  - csPin: A pin used for enable SPI communications
  - haenAdrs: HAEN address, MCP23S08 has a range of 0x20->0x23), MCP23S09,MCP23S18 (0x20 or ignore it), MCP23S17 (0x20->0x27)<br>
 
+If you don't need HAEN, ignore the haenAdrs (will be set internally at 0x20) and put all chip adrs to GND<br>
+
 To use HAEN you should use chip with HAEN (MCP23S08,MCP23S17) like this:<br>
 ```
 gpio_MCP23SXX mcp1(MCP23S17,10,0x20);
