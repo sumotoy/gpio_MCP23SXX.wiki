@@ -23,13 +23,15 @@ void setup(){
   //mcp.gpioPort(HIGH);
 }
 ```
-4) Now we can use as we like. there's many commands to play with, for example we can use the classic digitaWrite in gpio form.
+4) Now we can use as we like. there's many commands to play with, for example we can use the classic digitaWrite in gpio form (in loop).
 
 ```
+void loop(){
   mcp.gpioDigitalWrite(1,HIGH);
   delay(500);
   mcp.gpioDigitalWrite(1,LOW);
   delay(500);
+}
 ```
 
 to be continued....
