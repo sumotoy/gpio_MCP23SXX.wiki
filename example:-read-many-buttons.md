@@ -1,8 +1,10 @@
+  In this example we will use a MCP23S17 with 16 push buttons.<br>
+  The example show how to deal with registers to set-up the GPIO chip in different mode than default.<br>
+  It use a CPU interrupt to trig the key decode, all code massively commented!<br>
+
 ```
 /*
-  In this example we will use a MCP23S17 with 16 push buttons.
-  The example show how to deal with registers to set-up the GPIO chip in different mode than default.
-  It use a CPU interrupt to trig the key decode, all code massively commented!
+Copyright: s.u.m.o.t.o.y 2016.
 */
 #include <SPI.h>
 #include <gpio_MCP23SXX.h>   // import library
