@@ -1,3 +1,4 @@
+It set the direction (IN or OUT) of each GPIO pin.<br>
 `gpioPinMode(uint16_t mode);`<br>
 or<br>
 `gpioPinMode(uint8_t pin, bool mode);`<br>
