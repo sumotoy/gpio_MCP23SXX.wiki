@@ -1,0 +1,1 @@
+gpio_MCP23SXX library for **MCP23S08/09/17/18**
