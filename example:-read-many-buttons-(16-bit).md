@@ -1,4 +1,4 @@
-In this example we will use a MCP23S17 with 16 push buttons.<br>
+In this example we will use a MCP23S17/18 with 16 push buttons.<br>
 The example show how to deal with registers to set-up the GPIO chip in different mode than default.<br>
 It may look complicated but believe me is not, just have to accomodate yourself to the way these chip works!<br>
 In brief:<br><br>
