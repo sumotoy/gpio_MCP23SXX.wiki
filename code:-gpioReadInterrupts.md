@@ -1,4 +1,5 @@
-This command reads interrups and clear them (NOTE 1). The main difference between this and gpioInterruptOccourred is that this one clears the int as well.It exists in 2 incarnations:<br><br>
+Consider use **gpioInterruptOccourred()**, the one without parameters, has better functionalities!<br><br>
+This command reads interrups and clear them (NOTE 1). The main difference between this and gpioInterruptOccourred(bank) is that this one clears the int as well, you can use gpioInterruptOccourred() that reads interrupts and clear them. It exists in 2 incarnations:<br><br>
 `uint8_t gpioReadInterrupts(uint8_t bank);`<br>
 `uint16_t gpioReadInterrupts(void);`<br><br>
 **parameters:**<br>
