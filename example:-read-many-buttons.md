@@ -1,6 +1,22 @@
-  In this example we will use a MCP23S17 with 16 push buttons.<br>
-  The example show how to deal with registers to set-up the GPIO chip in different mode than default.<br>
-  It use a CPU interrupt to trig the key decode, all code massively commented!<br>
+In this example we will use a MCP23S17 with 16 push buttons.<br>
+The example show how to deal with registers to set-up the GPIO chip in different mode than default.<br>
+It may look complicated but believe me is not, just have to accomodate yourself to the way these chip works!<br>
+In brief:<br><br>
+In setup:<br>
+**1**. setup the GPIO<br>
+**2**. set pin as input<br>
+**3**. pullup inputs<br>
+**4**. invert polarity of pins<br>
+**5**. enable interrupts<br>
+**6**. clear interrupts<br>
+**7**. Enable a CPU interrupt<br><br>
+Now the chip is configured, we need to deal in loop for interrupts.<br>
+It use a CPU interrupt to trig the key decode, all code massively commented!<br><br>
+**8**. when a gpio port goes low it trigger an INT and CPU capture it so...<br>
+**9**. gpioInterruptOccourred() return that an interrupt occourred<br>
+**10**. gpioReadInterrupts() read witch pin cause inteerupt and clear interrupts.<br>
+**11**. rearm int.<br><br>
+Complicated? Not really, it's pretty straightforward.<br>
 
 ```
 /*
@@ -35,6 +51,7 @@ void setup() {
 	  Serial.println("All features available");
   }
   //Now we configure the GPIO to work as INPUT and send interrupts
+  mcp1.gpioPinMode(INPUT);         //all input
   mcp1.gpioPortPullup(0xFFFF);     //pull-up every port (A&B)
   mcp1.gpioPortInvert(0xFFFF);     //invert polarity on every port (A&B)
   mcp1.gpioPortInterrupts(0xFFFF); //enable interrups on every port (A&B)
@@ -53,8 +70,8 @@ void setup() {
 int onKeypress() {
   delay(10);//debounce
   int result = -1;//we use negative as default = nothing pressed
-  uint16_t keyValue = mcp1.gpioInterruptOccourred();//get data when INT occourred
-  if (keyValue) {//positive? Something was pressed!
+  if (mcp1.gpioInterruptOccourred()) {//positive? Something was pressed!
+    uint16_t keyValue = mcp1.gpioReadInterrupts();//read data and clear interrupts
     for (uint8_t i = 0; i < 16; i++) {//now detect wich pin was low by looping bits
       if (keyValue & (1 << i)) {//a little trick to get the 1 inside word
         result = i;//return the position of the bit inside word
