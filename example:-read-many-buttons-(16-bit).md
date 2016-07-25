@@ -14,7 +14,7 @@ Now the chip is configured, we need to deal in loop for interrupts.<br>
 It use a CPU interrupt to trig the key decode, all code massively commented!<br><br>
 **8**. when a gpio port goes low it trigger an INT and CPU capture it so...<br>
 **9**. gpioInterruptOccourred() return that an interrupt occourred and clear gpio INT<br>
-**10**. rearm int.<br><br>
+**10**. read pin, do your stuff and rearm CPU int.<br><br>
 Complicated? Not really, it's pretty straightforward.<br>
 
 ```
