@@ -70,8 +70,8 @@ void setup() {
 int onKeypress() {
   delay(10);//debounce
   int result = -1;//we use negative as default = nothing pressed
-  if (mcp1.gpioInterruptOccourred()) {//positive? Something was pressed!
-    uint16_t keyValue = mcp1.gpioReadInterrupts();//read data and clear interrupts
+  uint16_t keyValue = mcp1.gpioInterruptOccourred();//read data and clear interrupts if present!
+  if (keyValue ) {//positive? Something was pressed!
     for (uint8_t i = 0; i < 16; i++) {//now detect wich pin was low by looping bits
       if (keyValue & (1 << i)) {//a little trick to get the 1 inside word
         result = i;//return the position of the bit inside word
