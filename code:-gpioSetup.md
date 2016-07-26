@@ -12,7 +12,7 @@ MCP23S09 and MCP23S18 are the open drain version, for unknown reason Microchip e
 
 **The setup parameters:**<br>
 <table>
-<tr><td>**command**</td><td>MCP23S08</td><td>MCP23S09</td><td>MCP23S17</td><td>MCP23S18</td><td colspan="4">what it does</td></tr>
+<tr><td align=center><b>command</b></td><td>MCP23S08</td><td>MCP23S09</td><td>MCP23S17</td><td>MCP23S18</td><td colspan="4">what it does</td></tr>
 <tr><td><b>BANK</b></td><td align=center></td><td align=center></td><td align=center>*</td><td align=center>*</td><td colspan="4">bla bla bla</td></tr>
 <tr><td><b>MIRROR</b></td><td align=center></td><td align=center></td><td align=center>*</td><td align=center>*</td><td colspan="4">bla bla bla</td></tr>
 <tr><td><b>SEQOP</b></td><td align=center>*</td><td align=center>*</td><td align=center>*</td><td align=center>*</td><td colspan="4">bla bla bla</td></tr>
